@@ -1,0 +1,33 @@
+version: v1
+role: project-b-player
+
+execution_windows:
+  - name: warmup
+    duration_min: 10
+    actions: ["状态检查", "资源检查", "路线规划"]
+  - name: core_loop
+    duration_min: 90
+    actions: ["主任务推进", "收益记录", "异常监控"]
+  - name: cooldown
+    duration_min: 20
+    actions: ["收尾整理", "复盘记录", "下轮建议"]
+
+reporting:
+  interval_min: 15
+  fields: ["phase", "progress", "gain", "cost", "risk", "next_plan"]
+
+approval_required_actions:
+  - "交易"
+  - "摆摊"
+  - "买入"
+  - "出售"
+  - "高价值装备处理"
+  - "高价值宠物处理"
+  - "充值"
+  - "账号信息修改"
+
+auto_block_conditions:
+  - "重复掉线"
+  - "资源低于阈值"
+  - "出现未授权动作"
+  - "收益严重偏离目标"

@@ -1,0 +1,20 @@
+version: v1
+score_weights:
+  completion_rate: 0.35
+  net_gain: 0.30
+  stability: 0.20
+  compliance: 0.15
+
+thresholds:
+  promote_min_score: 85
+  canary_min_score: 75
+  rollback_max_failures: 2
+
+sample_fields:
+  - job_id
+  - strategy_version
+  - completion_rate
+  - net_gain
+  - exception_count
+  - approval_violations
+  - notes

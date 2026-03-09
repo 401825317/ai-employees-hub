@@ -1,0 +1,11 @@
+routes:
+  - employee: A
+    include_keywords: ["代码", "修复", "接口", "MR", "测试", "发布", "Jenkins", "Nacos"]
+  - employee: B
+    include_keywords: ["梦幻", "日常", "副本", "刷", "代玩", "交易", "摆摊", "配装"]
+
+risk_keywords:
+  A:
+    high: ["prod", "master", "deploy", "发布", "上线", "nacos", "xxl-job", "jenkins", "token", "密钥", "删除"]
+  B:
+    high: ["交易", "出售", "买入", "丢弃", "分解", "账号", "密码", "改绑", "充值"]
