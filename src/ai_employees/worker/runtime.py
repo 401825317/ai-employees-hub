@@ -31,7 +31,12 @@ class WorkerRuntime:
     async def run_forever(self) -> None:
         while True:
             if not self.paused:
-                await self.poll_once()
+                try:
+                    await self.poll_once()
+                except Exception as exc:  # noqa: BLE001
+                    print(
+                        f"[warn] worker loop error: worker_id={self.config.worker_id}, error={exc}"
+                    )
             await asyncio.sleep(self.config.poll_interval_seconds)
 
     async def poll_once(self) -> bool:
